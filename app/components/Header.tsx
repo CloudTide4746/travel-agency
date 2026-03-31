@@ -6,7 +6,7 @@ interface HeaderProps {
     title: string;
     description: string;
 }
-想·
+
 function Header({title, description}: HeaderProps) {
     const location = useLocation();
     return (

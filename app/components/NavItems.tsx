@@ -7,7 +7,6 @@ const NavItems = () => {
   const user = {
     name: "CloudTide",
     email: "cloudtide1@gmail.com",
-    imageUrl: "/assets/icons/users.svg",
   };
   return (
     <section className="nav-items">
@@ -51,10 +50,9 @@ const NavItems = () => {
           })}
         </nav>
         <footer className="nav-footer">
-          <img
-            src={user.imageUrl ? user.imageUrl : "/assets/icons/users.svg"}
-            alt={user?.name || "CloudTide"}
-          ></img>
+          <div className="w-10 h-10 rounded-full bg-light-200 flex items-center justify-center">
+            <span className="text-sm font-semibold text-gray-600">{user.name.charAt(0).toUpperCase()}</span>
+          </div>
           <article className="w-full">
             <div className="flex items-center justify-between w-full">
               {/* 文字区域：使用 flex-1 确保它占据左侧所有空间 */}
