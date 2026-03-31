@@ -1,0 +1,1181 @@
+/* ============================================
+   Tailwind 动画工具类封装
+   包含多种常见动画场w景
+   ============================================ */
+/*基础动画*/
+
+/*┌───────────┬───────────────────────────────────────────────┐*/
+/*│   类别    │                   包含动画                    │*/
+/*├───────────┼───────────────────────────────────────────────┤*/
+/*│ 淡入/淡出 │ fade-in, fade-out, fade-in-up/down/left/right │*/
+/*                                                      ├───────────┼───────────────────────────────────────────────┤*/
+/*│ 滑入/滑出 │ slide-in-up/down/left/right, slide-out-*      │*/
+/*├───────────┼───────────────────────────────────────────────┤*/
+/*│ 缩放      │ zoom-in/out, scale-in/out                     │*/
+/*                                    ├───────────┼───────────────────────────────────────────────┤*/
+/*                                    │ 弹跳      │ bounce, bounce-in/out, bounce-up/down         │*/
+/*                                                                                   ├───────────┼───────────────────────────────────────────────┤*/
+/*                                                                                   │ 摇摆      │ wiggle, swing, rock                           │*/
+/*├───────────┼───────────────────────────────────────────────┤*/
+/*│ 旋转      │ rotate-in/out, flip                           │*/
+/*├───────────┼───────────────────────────────────────────────┤*/
+/*│ 脉冲/闪烁 │ pulse, flash, blink, shimmer                  │*/
+/*├───────────┼───────────────────────────────────────────────┤*/
+/*│ 震颤      │ shake, shake-hard, jello, wobble              │*/
+/*├───────────┼───────────────────────────────────────────────┤*/
+/*│ 弹性      │ rubber-band, back-in/out-up/down              │*/
+/*└───────────┴───────────────────────────────────────────────┘*/
+
+/*组合动画*/
+
+/*┌───────────┬────────────────────────────────────────────────────────────┐*/
+/*│   类别    │                          包含动画                          │*/
+/*├───────────┼────────────────────────────────────────────────────────────┤*/
+/*│ 加载      │ loading-spinner, loading-dots, loading-bar, loading-circle │*/
+/*├───────────┼────────────────────────────────────────────────────────────┤*/
+/*│ 呼吸/发光 │ breathing, glow                                            │*/
+/*├───────────┼────────────────────────────────────────────────────────────┤*/
+/*│ 浮动      │ float, float-up, float-down                                │*/
+/*├───────────┼────────────────────────────────────────────────────────────┤*/
+/*│ 渐变      │ gradient, gradient-x/y, shine                              │*/
+/*├───────────┼────────────────────────────────────────────────────────────┤*/
+/*│ 入场/出场 │ enter-up/down/left/right/scale, exit-*                     │*/
+/*├───────────┼────────────────────────────────────────────────────────────┤*/
+/*│ 悬停      │ hover-lift/grow/shrink/pulse                               │*/
+/*                                     └───────────┴────────────────────────────────────────────────────────────┘*/
+
+/*                                     工具类*/
+
+/*- 动画延迟：animate-delay-100 ~ animate-delay-1000*/
+/*- 持续时间：animate-duration-100 ~ animate-duration-3000*/
+/*- 渐变背景：bg-animate-gradient, bg-animate-gradient-x, bg-shine*/
+/*- 交互效果：hover-lift, active-scale, focus-ring*/
+@import "tailwindcss";
+
+@theme {
+    /* ==================== 基础动画 ==================== */
+    /* 淡入 */
+    --animate-fade-in: fade-in 0.5s ease-out;
+    --animate-fade-in-fast: fade-in 0.2s ease-out;
+    --animate-fade-in-slow: fade-in 1s ease-out;
+    --animate-fade-in-up: fade-in-up 0.5s ease-out;
+    --animate-fade-in-down: fade-in-down 0.5s ease-out;
+    --animate-fade-in-left: fade-in-left 0.5s ease-out;
+    --animate-fade-in-right: fade-in-right 0.5s ease-out;
+
+    /* 淡出 */
+    --animate-fade-out: fade-out 0.5s ease-in;
+    --animate-fade-out-up: fade-out-up 0.5s ease-in;
+    --animate-fade-out-down: fade-out-down 0.5s ease-in;
+
+    /* 滑入 */
+    --animate-slide-in-up: slide-in-up 0.4s ease-out;
+    --animate-slide-in-down: slide-in-down 0.4s ease-out;
+    --animate-slide-in-left: slide-in-left 0.4s ease-out;
+    --animate-slide-in-right: slide-in-right 0.4s ease-out;
+
+    /* 滑出 */
+    --animate-slide-out-up: slide-out-up 0.4s ease-in;
+    --animate-slide-out-down: slide-out-down 0.4s ease-in;
+    --animate-slide-out-left: slide-out-left 0.4s ease-in;
+    --animate-slide-out-right: slide-out-right 0.4s ease-in;
+
+    /* 缩放 */
+    --animate-zoom-in: zoom-in 0.3s ease-out;
+    --animate-zoom-in-fast: zoom-in 0.15s ease-out;
+    --animate-zoom-out: zoom-out 0.3s ease-in;
+    --animate-zoom-out-fast: zoom-out 0.15s ease-in;
+    --animate-scale-in: scale-in 0.4s ease-out;
+    --animate-scale-out: scale-out 0.4s ease-in;
+
+    /* 弹跳 */
+    --animate-bounce: bounce 1s infinite;
+    --animate-bounce-in: bounce-in 0.6s ease-out;
+    --animate-bounce-out: bounce-out 0.6s ease-in;
+    --animate-bounce-up: bounce-up 0.6s ease-out;
+    --animate-bounce-down: bounce-down 0.6s ease-out;
+
+    /* 摇摆 */
+    --animate-wiggle: wiggle 1s ease-in-out infinite;
+    --animate-wiggle-once: wiggle 0.5s ease-in-out;
+    --animate-swing: swing 1s ease-in-out infinite;
+    --animate-rock: rock 1s ease-in-out infinite;
+
+    /* 旋转 */
+    --animate-spin-slow: spin 3s linear infinite;
+    --animate-spin-fast: spin 0.5s linear infinite;
+    --animate-rotate-in: rotate-in 0.5s ease-out;
+    --animate-rotate-out: rotate-out 0.5s ease-in;
+    --animate-flip: flip 1s ease-in-out infinite;
+
+    /* 脉冲 */
+    --animate-pulse: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    --animate-pulse-fast: pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+    /* 闪烁 */
+    --animate-flash: flash 1s ease-in-out infinite;
+    --animate-blink: blink 1s ease-in-out infinite;
+    --animate-shimmer: shimmer 2s linear infinite;
+
+    /* 摇摆/震颤 */
+    --animate-shake: shake 0.5s ease-in-out;
+    --animate-shake-hard: shake-hard 0.5s ease-in-out;
+    --animate-jello: jello 0.8s ease-in-out;
+    --animate-wobble: wobble 1s ease-in-out;
+
+    /* 弹性效果 */
+    --animate-rubber-band: rubber-band 0.8s ease-in-out;
+    --animate-back-in-up: back-in-up 0.6s ease-out;
+    --animate-back-in-down: back-in-down 0.6s ease-out;
+    --animate-back-out-up: back-out-up 0.6s ease-out;
+    --animate-back-out-down: back-out-down 0.6s ease-out;
+
+    /* ==================== 组合动画 ==================== */
+    /* 加载 */
+    --animate-loading-spinner: loading-spinner 1s linear infinite;
+    --animate-loading-dots: loading-dots 1.4s ease-in-out infinite;
+    --animate-loading-pulse: loading-pulse 1.5s ease-in-out infinite;
+    --animate-loading-bar: loading-bar 2s ease-in-out infinite;
+    --animate-loading-circle: loading-circle 2s ease-in-out infinite;
+
+    /* 呼吸灯效果 */
+    --animate-breathing: breathing 3s ease-in-out infinite;
+    --animate-glow: glow 2s ease-in-out infinite;
+
+    /* 浮动 */
+    --animate-float: float 3s ease-in-out infinite;
+    --animate-float-up: float-up 3s ease-in-out infinite;
+    --animate-float-down: float-down 3s ease-in-out infinite;
+
+    /* 渐变背景动画 */
+    --animate-gradient: gradient 3s ease infinite;
+    --animate-gradient-x: gradient-x 3s ease infinite;
+    --animate-gradient-y: gradient-y 3s ease infinite;
+    --animate-shine: shine 2s ease-in-out infinite;
+
+    /* 入场动画 */
+    --animate-enter-up: enter-up 0.4s ease-out;
+    --animate-enter-down: enter-down 0.4s ease-out;
+    --animate-enter-left: enter-left 0.4s ease-out;
+    --animate-enter-right: enter-right 0.4s ease-out;
+    --animate-enter-scale: enter-scale 0.4s ease-out;
+
+    /* 出场动画 */
+    --animate-exit-up: exit-up 0.3s ease-in;
+    --animate-exit-down: exit-down 0.3s ease-in;
+    --animate-exit-left: exit-left 0.3s ease-in;
+    --animate-exit-right: exit-right 0.3s ease-in;
+    --animate-exit-scale: exit-scale 0.3s ease-in;
+
+    /* 悬停效果 */
+    --animate-hover-lift: hover-lift 0.3s ease-out;
+    --animate-hover-grow: hover-grow 0.3s ease-out;
+    --animate-hover-shrink: hover-shrink 0.3s ease-out;
+    --animate-hover-pulse: hover-pulse 0.3s ease-out;
+}
+
+/* ==================== 关键帧定义 ==================== */
+
+/* 淡入 */
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fade-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fade-in-down {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fade-in-left {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fade-in-right {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* 淡出 */
+@keyframes fade-out {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes fade-out-up {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes fade-out-down {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+}
+
+/* 滑入 */
+@keyframes slide-in-up {
+    from {
+        transform: translateY(100%);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+
+@keyframes slide-in-down {
+    from {
+        transform: translateY(-100%);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+
+@keyframes slide-in-left {
+    from {
+        transform: translateX(100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+@keyframes slide-in-right {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+/* 滑出 */
+@keyframes slide-out-up {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-100%);
+    }
+}
+
+@keyframes slide-out-down {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(100%);
+    }
+}
+
+@keyframes slide-out-left {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes slide-out-right {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+/* 缩放 */
+@keyframes zoom-in {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes zoom-out {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+}
+
+@keyframes scale-in {
+    from {
+        transform: scale(0);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+@keyframes scale-out {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(0);
+    }
+}
+
+/* 弹跳 */
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-25%);
+    }
+}
+
+@keyframes bounce-in {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+    70% {
+        transform: scale(0.9);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes bounce-out {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+}
+
+@keyframes bounce-up {
+    0% {
+        transform: translateY(0);
+    }
+    30% {
+        transform: translateY(-20px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+    70% {
+        transform: translateY(-15px);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+@keyframes bounce-down {
+    0% {
+        transform: translateY(0);
+    }
+    30% {
+        transform: translateY(20px);
+    }
+    50% {
+        transform: translateY(10px);
+    }
+    70% {
+        transform: translateY(15px);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+/* 摇摆 */
+@keyframes wiggle {
+    0%, 100% {
+        transform: rotate(-3deg);
+    }
+    50% {
+        transform: rotate(3deg);
+    }
+}
+
+@keyframes swing {
+    0%, 100% {
+        transform: rotate(-5deg);
+        transform-origin: top center;
+    }
+    50% {
+        transform: rotate(5deg);
+        transform-origin: top center;
+    }
+}
+
+@keyframes rock {
+    0%, 100% {
+        transform: rotate(-2deg);
+    }
+    25% {
+        transform: rotate(2deg);
+    }
+    75% {
+        transform: rotate(-1deg);
+    }
+}
+
+/* 旋转 */
+@keyframes rotate-in {
+    from {
+        opacity: 0;
+        transform: rotate(-180deg);
+    }
+    to {
+        opacity: 1;
+        transform: rotate(0);
+    }
+}
+
+@keyframes rotate-out {
+    from {
+        opacity: 1;
+        transform: rotate(0);
+    }
+    to {
+        opacity: 0;
+        transform: rotate(180deg);
+    }
+}
+
+@keyframes flip {
+    0% {
+        transform: rotateY(0);
+    }
+    50% {
+        transform: rotateY(180deg);
+    }
+    100% {
+        transform: rotateY(360deg);
+    }
+}
+
+/* 脉冲 */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* 闪烁 */
+@keyframes flash {
+    0%, 100% {
+        opacity: 1;
+    }
+    25%, 75% {
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes blink {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0;
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+/* 震颤 */
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    10%, 30%, 50%, 70%, 90% {
+        transform: translateX(-5px);
+    }
+    20%, 40%, 60%, 80% {
+        transform: translateX(5px);
+    }
+}
+
+@keyframes shake-hard {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    10%, 30%, 50%, 70%, 90% {
+        transform: translateX(-10px);
+    }
+    20%, 40%, 60%, 80% {
+        transform: translateX(10px);
+    }
+}
+
+@keyframes jello {
+    0%, 100% {
+        transform: scale3d(1, 1, 1);
+    }
+    30% {
+        transform: scale3d(1.25, 0.75, 1);
+    }
+    40% {
+        transform: scale3d(0.75, 1.25, 1);
+    }
+    50% {
+        transform: scale3d(1.15, 0.85, 1);
+    }
+    65% {
+        transform: scale3d(0.95, 1.05, 1);
+    }
+    75% {
+        transform: scale3d(1.05, 0.95, 1);
+    }
+}
+
+@keyframes wobble {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    15% {
+        transform: translateX(-25%);
+    }
+    30% {
+        transform: translateX(20%);
+    }
+    45% {
+        transform: translateX(-15%);
+    }
+    60% {
+        transform: translateX(10%);
+    }
+    75% {
+        transform: translateX(-5%);
+    }
+}
+
+/* 弹性 */
+@keyframes rubber-band {
+    0% {
+        transform: scale3d(1, 1, 1);
+    }
+    30% {
+        transform: scale3d(1.25, 0.75, 1);
+    }
+    40% {
+        transform: scale3d(0.75, 1.25, 1);
+    }
+    50% {
+        transform: scale3d(1.15, 0.85, 1);
+    }
+    65% {
+        transform: scale3d(0.95, 1.05, 1);
+    }
+    75% {
+        transform: scale3d(1.05, 0.95, 1);
+    }
+    100% {
+        transform: scale3d(1, 1, 1);
+    }
+}
+
+@keyframes back-in-up {
+    0% {
+        transform: translateY(1200px) scale(0.7);
+        animation-timing-function: ease-out;
+        opacity: 0;
+    }
+    80% {
+        transform: translateY(0) scale(0.7);
+        animation-timing-function: ease-in;
+        opacity: 0.7;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes back-in-down {
+    0% {
+        transform: translateY(-1200px) scale(0.7);
+        animation-timing-function: ease-out;
+        opacity: 0;
+    }
+    80% {
+        transform: translateY(0) scale(0.7);
+        animation-timing-function: ease-in;
+        opacity: 0.7;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes back-out-up {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    20% {
+        transform: translateY(0) scale(0.7);
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateY(-1000px) scale(0.7);
+        animation-timing-function: ease-in;
+        opacity: 0;
+    }
+}
+
+@keyframes back-out-down {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    20% {
+        transform: translateY(0) scale(0.7);
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateY(1000px) scale(0.7);
+        animation-timing-function: ease-in;
+        opacity: 0;
+    }
+}
+
+/* ==================== 加载动画 ==================== */
+
+@keyframes loading-spinner {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes loading-dots {
+    0%, 80%, 100% {
+        transform: scale(0);
+        opacity: 0.5;
+    }
+    40% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes loading-pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(0.5);
+        opacity: 0.5;
+    }
+}
+
+@keyframes loading-bar {
+    0% {
+        left: -100%;
+        width: 100%;
+    }
+    50% {
+        left: 0;
+        width: 50%;
+    }
+    100% {
+        left: 100%;
+        width: 50%;
+    }
+}
+
+@keyframes loading-circle {
+    0% {
+        transform: scale(0);
+    }
+    50% {
+        transform: scale(1);
+    }
+    100% {
+        transform: scale(0);
+    }
+}
+
+/* ==================== 特殊效果 ==================== */
+
+@keyframes breathing {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.05);
+        opacity: 0.8;
+    }
+}
+
+@keyframes glow {
+    0%, 100% {
+        box-shadow: 0 0 5px rgba(59, 130, 246, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(59, 130, 246, 0.8), 0 0 40px rgba(59, 130, 246, 0.4);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes float-up {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes float-down {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(15px);
+    }
+}
+
+@keyframes gradient {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes gradient-x {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes gradient-y {
+    0% {
+        background-position: 50% 0%;
+    }
+    50% {
+        background-position: 50% 100%;
+    }
+    100% {
+        background-position: 50% 0%;
+    }
+}
+
+@keyframes shine {
+    0% {
+        background-position: -200% center;
+    }
+    100% {
+        background-position: 200% center;
+    }
+}
+
+/* 入场动画 */
+@keyframes enter-up {
+    0% {
+        transform: translateY(40px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes enter-down {
+    0% {
+        transform: translateY(-40px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes enter-left {
+    0% {
+        transform: translateX(40px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes enter-right {
+    0% {
+        transform: translateX(-40px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes enter-scale {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* 出场动画 */
+@keyframes exit-up {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-40px);
+        opacity: 0;
+    }
+}
+
+@keyframes exit-down {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(40px);
+        opacity: 0;
+    }
+}
+
+@keyframes exit-left {
+    0% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(40px);
+        opacity: 0;
+    }
+}
+
+@keyframes exit-right {
+    0% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(-40px);
+        opacity: 0;
+    }
+}
+
+@keyframes exit-scale {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+}
+
+/* 悬停效果 */
+@keyframes hover-lift {
+    0% {
+        transform: translateY(0);
+    }
+    100% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes hover-grow {
+    0% {
+        transform: scale(1);
+    }
+    100% {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes hover-shrink {
+    0% {
+        transform: scale(1);
+    }
+    100% {
+        transform: scale(0.95);
+    }
+}
+
+@keyframes hover-pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.02);
+    }
+}
+
+/* ==================== 工具类 ==================== */
+
+/* 动画延迟 */
+.animate-delay-100 {
+    animation-delay: 100ms;
+}
+
+.animate-delay-200 {
+    animation-delay: 200ms;
+}
+
+.animate-delay-300 {
+    animation-delay: 300ms;
+}
+
+.animate-delay-400 {
+    animation-delay: 400ms;
+}
+
+.animate-delay-500 {
+    animation-delay: 500ms;
+}
+
+.animate-delay-700 {
+    animation-delay: 700ms;
+}
+
+.animate-delay-1000 {
+    animation-delay: 1000ms;
+}
+
+/* 动画持续时间 */
+.animate-duration-100 {
+    animation-duration: 100ms;
+}
+
+.animate-duration-200 {
+    animation-duration: 200ms;
+}
+
+.animate-duration-300 {
+    animation-duration: 300ms;
+}
+
+.animate-duration-400 {
+    animation-duration: 400ms;
+}
+
+.animate-duration-500 {
+    animation-duration: 500ms;
+}
+
+.animate-duration-700 {
+    animation-duration: 700ms;
+}
+
+.animate-duration-1000 {
+    animation-duration: 1000ms;
+}
+
+.animate-duration-2000 {
+    animation-duration: 2000ms;
+}
+
+.animate-duration-3000 {
+    animation-duration: 3000ms;
+}
+
+/* 动画无限循环 */
+.animate-infinite {
+    animation-iteration-count: infinite;
+}
+
+/* 动画只执行一次 */
+.animate-once {
+    animation-iteration-count: 1;
+}
+
+/* 动画执行两次 */
+.animate-twice {
+    animation-iteration-count: 2;
+}
+
+/* 动画反向 */
+.animate-reverse {
+    animation-direction: alternate;
+}
+
+/* 动画填充模式 */
+.animate-fill-forwards {
+    animation-fill-mode: forwards;
+}
+
+.animate-fill-backwards {
+    animation-fill-mode: backwards;
+}
+
+.animate-fill-both {
+    animation-fill-mode: both;
+}
+
+/* 渐变背景工具类 */
+.bg-animate-gradient {
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    background-size: 400% 400%;
+    animation: gradient 15s ease infinite;
+}
+
+.bg-animate-gradient-x {
+    background: linear-gradient(90deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    background-size: 400% 400%;
+    animation: gradient-x 15s ease infinite;
+}
+
+.bg-shine {
+    background: linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0) 0%,
+            rgba(255, 255, 255, 0.3) 50%,
+            rgba(255, 255, 255, 0) 100%
+    );
+    background-size: 200% 100%;
+    animation: shine 2s ease-in-out infinite;
+}
+
+/* 文字闪烁效果 */
+.text-animate-flash {
+    animation: flash 1.5s ease-in-out infinite;
+}
+
+/* 呼吸灯文字 */
+.text-animate-glow {
+    animation: breathing 3s ease-in-out infinite;
+}
+
+/* 卡片悬停效果 */
+.hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* 按钮点击效果 */
+.active-scale:active {
+    transform: scale(0.95);
+}
+
+/* 焦点效果 */
+.focus-ring:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5);
+}

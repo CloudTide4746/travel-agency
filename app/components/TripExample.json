@@ -1,0 +1,180 @@
+{
+  "id": "trip_abc123",
+  "name": "东京樱花之旅",
+  "description":
+  "探索日本首都的传统文化与现代魅力，体验春季樱花盛开的绝美景色
+  。",
+  "estimatedPrice": "¥8,500 - ¥12,000",
+  "duration": 5,
+  "budget": "中等",
+  "travelStyle": "文化探索",
+  "interests": "摄影、美食、历史",
+  "groupType": "情侣/小团体",
+  "country": "日本",
+  "imageUrls": [
+
+    "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf
+    ",
+
+    "https://images.unsplash.com/photo-1536098561742-ca998e48cbcc
+    ",
+
+    "https://images.unsplash.com/photo-1551641506-ee5bf4cb6f25"
+  ],
+  "itinerary": [
+    {
+      "day": 1,
+      "location": "东京·浅草",
+      "activities": [
+        {
+          "time": "09:00",
+          "description":
+          "抵达东京成田机场，乘坐成田特快前往市区"
+        },
+        {
+          "time": "12:00",
+          "description": "浅草寺参观，感受江户时代风情"
+        },
+        {
+          "time": "15:00",
+          "description": "仲见世商店街购物，品尝传统小吃"
+        },
+        {
+          "time": "18:00",
+          "description": "入住酒店，晚餐品尝拉面"
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "location": "东京·上野/秋叶原",
+      "activities": [
+        {
+          "time": "08:00",
+          "description": "上野公园赏樱，拍摄晨间美景"
+        },
+        {
+          "time": "11:00",
+          "description": "参观东京国立博物馆"
+        },
+        {
+          "time": "14:00",
+          "description": "秋叶原电器街购物，体验动漫文化"
+        },
+        {
+          "time": "19:00",
+          "description": "晚餐：秋叶原女仆咖啡厅体验"
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "location": "东京·原宿/涩谷",
+      "activities": [
+        {
+          "time": "09:00",
+          "description": "明治神宫参拜"
+        },
+        {
+          "time": "11:00",
+          "description": "原宿竹下通购物"
+        },
+        {
+          "time": "14:00",
+          "description": "涩谷十字路口拍照打卡"
+        },
+        {
+          "time": "17:00",
+          "description": "涩谷Sky展望台欣赏日落"
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "location": "东京·台场",
+      "activities": [
+        {
+          "time": "09:00",
+          "description": "台场海滨公园漫步"
+        },
+        {
+          "time": "11:00",
+          "description": "富士电视台参观"
+        },
+        {
+          "time": "13:00",
+          "description": "DiverCity Tokyo Plaza 购物"
+        },
+        {
+          "time": "16:00",
+          "description": "teamLab Borderless 数字艺术馆"
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "location": "东京·银座",
+      "activities": [
+        {
+          "time": "09:00",
+          "description": "筑地市场品尝新鲜寿司"
+        },
+        {
+          "time": "11:00",
+          "description": "银座购物街自由购物"
+        },
+        {
+          "time": "14:00",
+          "description": "前往机场，结束旅程"
+        }
+      ]
+    }
+  ],
+  "bestTimeToVisit": ["3月", "4月", "5月", "10月", "11月"],
+  "weatherInfo": [
+    "春季: 10-20°C，樱花季需带薄外套",
+    "夏季: 25-35°C，高温多雨",
+    "秋季: 15-25°C，红叶季气候宜人",
+    "冬季: 5-12°C，偶有降雪"
+  ],
+  "location": {
+    "city": "东京",
+    "coordinates": [139.6917, 35.6895],
+    "openStreetMap":
+    "https://www.openstreetmap.org/relation/1543125"
+  },
+  "payment_link": "https://payment.example.com/trip_abc123",
+  "createdAt": "2024-03-15T08:30:00Z",
+  "updatedAt": "2024-03-20T14:22:00Z",
+  "creator": {
+    "id": "user_xyz789",
+    "name": "旅行规划师小王",
+    "avatar":
+    "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e
+    "
+  },
+  "tags": ["樱花", "文化", "美食", "购物", "摄影"],
+  "rating": 4.8,
+  "reviewCount": 156,
+  "bookmarks": 892,
+  "includedServices": [
+    "四星级酒店住宿（4晚）",
+    "机场往返接送",
+    "专业中文导游",
+    "景点门票",
+    "旅游保险"
+  ],
+  "excludedServices": [
+    "国际机票",
+    "个人消费",
+    "签证费用",
+    "单房差"
+  ],
+  "travelTips": [
+    "建议提前1-2个月预订樱花季酒店",
+    "购买JR Pass可节省交通费用",
+    "日本电压为100V，需带转换插头",
+    "大部分商店可使用银联卡"
+  ],
+  "status": "published"
+}

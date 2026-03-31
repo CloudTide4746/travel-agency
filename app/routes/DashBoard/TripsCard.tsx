@@ -1,6 +1,7 @@
 import React from 'react'
 import {Link} from "react-router";
 import {cn} from "~/lib/utils";
+import {useUIStore} from "~/store/UIstore";
 
 
 interface TripsProps {
@@ -15,10 +16,12 @@ interface TripsProps {
 const TripsCard = ({id, name, location, imageUrls, tags, price}: TripsProps) => {
     // 使用第一张图片，如果没有图片则使用占位图
     const imageUrl = imageUrls?.[0] || "/assets/images/card-img-1.png"
-
+    const setCurrentTripID = useUIStore((state) => state.setCurrentTripID);
     return (
         <Link to={`/trips/${id}`}
-              className="trip-card block hover:scale-105 transition-all duration-300 shadow-200 transition">
+              className="trip-card block hover:scale-105 transition-all duration-300 shadow-200 transition"
+              onClick={() => setCurrentTripID(id)}
+        >
             <div className="relative">
                 <img
                     src={imageUrl}

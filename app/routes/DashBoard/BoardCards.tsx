@@ -1,6 +1,6 @@
 import React from 'react'
-import {StatsCard} from "@/components";
-import type {DashboardStats} from "@/app";
+import StatsCard from "~/routes/DashBoard/StatsCard";
+import type {DashboardStats} from "~/index";
 
 
 function BoardCards({dashboardStats}: {dashboardStats: DashboardStats}) {

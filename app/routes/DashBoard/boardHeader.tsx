@@ -1,5 +1,5 @@
 import React from 'react'
-import {Header, StatsCard} from "@/components";
+import Header from "~/components/Header";
 
 function BoardHeader({user, setIsLoginOpen, IsLoginOpen}: {
     user: { name?: string },

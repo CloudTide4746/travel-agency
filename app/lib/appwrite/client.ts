@@ -1,4 +1,4 @@
-import {Client, Account, Databases, Storage, TablesDB} from "appwrite"
+import {Client, Account, Databases, Storage} from "appwrite"
 
 export interface User {
     userId: string
@@ -27,7 +27,7 @@ if (ClientConfig.projectID) {
 
 const account = new Account(client)
 const database = new Databases(client)
-const storage = new TablesDB(client)
+const storage = new Storage(client)
 // console.log(account, database, storage)
 export {account, database, storage}
 

@@ -1,6 +1,22 @@
 import React from 'react'
 
-const SearchBar = ({searchTerm, setSearchTerm}: { searchTerm: string, setSearchTerm: (term: string) => void }) => {
+export function SearchBarSkeleton() {
+    return (
+        <div>
+            <div className="relative flex-1">
+                <div className="w-full h-[50px] bg-white border border-light-400 rounded-xl animate-pulse"/>
+                <div
+                    className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-light-200 animate-pulse"/>
+            </div>
+        </div>
+    )
+}
+
+const SearchBar = ({searchTerm, setSearchTerm}: {
+    searchTerm: string,
+    setSearchTerm: (term: string) => void,
+}) => {
+
     return (
         <div>
             <div className="relative flex-1">

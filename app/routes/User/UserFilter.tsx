@@ -1,5 +1,18 @@
 import React from 'react'
 
+export function UserFilterSkeleton() {
+    return (
+        <div className="flex gap-2 flex-wrap">
+            {Array.from({length: 4}).map((_, index) => (
+                <div
+                    key={index}
+                    className="h-10 w-20 rounded-xl bg-white border border-light-400 animate-pulse"
+                />
+            ))}
+        </div>
+    )
+}
+
 const UserFilter = ({filterStatus, setFilterStatus}: {
     filterStatus: string,
     setFilterStatus: (status: string) => void

@@ -1,65 +1,98 @@
-import React, {useState} from 'react'
-import {Header, UserAddModal} from "@/components";
-import type {User} from "~/index";
-import {getFilteredUsers, mockUsers} from "@/app/constants/UserMock";
-import SearchBar from "@/components/users/SearchBar";
-import UserFilter from "@/components/users/UserFilter";
-import UserMultiPage from "@/components/users/UserMultiPage";
-import UserList from "@/components/users/UserList";
+import React, {useEffect, useState} from 'react'
+import Header from "~/components/Header";
+import SearchBar from "~/routes/User/SearchBar";
+import UserAddModal from "~/routes/User/UserAddModal";
+import UserMultiPage from "~/routes/User/UserMultiPage";
+import UserList, {UserListSkeleton} from "~/routes/User/UserList";
 import {useUIStore} from "~/store/UIstore";
+import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
+import {database} from "~/lib/appwrite/client";
+import {UserServices} from "~/lib/appwrite/services/UserServices";
+import type {User} from "@/app";
 
-// 模拟数据
-
-
-function allusers() {
+function AllUsers() {
     const [searchTerm, setSearchTerm] = useState("")
-    const [filterStatus, setFilterStatus] = useState<string>("all")
-    const isUserAddOpen = useUIStore(state => state.isUserAddOpen)
+    const [debouncedSearch, setDebouncedSearch] = useState("")
+    const [page, setPage] = useState(1)
+
     const setIsUserAddOpen = useUIStore(state => state.setIsUserAddOpen)
+    const selectedUserID = useUIStore(state => state.selectedUserID)
+    const operationType = useUIStore(state => state.operationType)
+    const setOperationType = useUIStore(state => state.setOperationType)
+    const queryClient = useQueryClient()
+    const dataFetch = new UserServices(database)
 
-    const filteredUsers = getFilteredUsers(searchTerm, filterStatus)
-    const getStatusStyle = (status: string) => {
-        switch (status) {
-            case "active":
-                return "bg-success-50 text-success-500"
-            case "inactive":
-                return "bg-gray-100 text-gray-500"
-            case "pending":
-                return "bg-yellow-50 text-yellow-600"
-            default:
-                return "bg-gray-100 text-gray-500"
-        }
-    }
+    const query = useQuery({
+        queryKey: ["users", page, debouncedSearch],
+        queryFn: () => debouncedSearch
+            ? dataFetch.getSearchedUsers(debouncedSearch)
+            : dataFetch.getUsers(page, 25),
+    })
 
-    function handleAddUser() {
+    // 从查询结果中提取数据
+    const displayUsers = debouncedSearch
+        ? (query.data as User[] || [])
+        : (query.data as { users: User[], total: number, totalPages: number } | undefined)?.users || []
+    const totalPages = debouncedSearch
+        ? 1
+        : (query.data as { users: User[], total: number, totalPages: number } | undefined)?.totalPages || 1
+
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            setDebouncedSearch(searchTerm)
+            // 搜索时重置到第一页
+            if (searchTerm) {
+                setPage(1)
+            }
+        }, 300)
+        return () => clearTimeout(timer)
+    }, [searchTerm])
+
+    const deleteMutation = useMutation({
+        mutationFn: (userId: string) => dataFetch.deleteUser(userId),
+        onSuccess: () => {
+            queryClient.invalidateQueries({queryKey: ["users", page, debouncedSearch]})
+        },
+    })
+
+    const editMutation = useMutation({
+        mutationFn: ({userId, user}: { userId: string, user: User }) => dataFetch.editUser(userId, user),
+        onSuccess: () => {
+            queryClient.invalidateQueries({queryKey: ["users", page, debouncedSearch]})
+        },
+    })
+
+    const handleAddUser = () => {
+        setOperationType("add")
         setIsUserAddOpen(true)
-        console.log("添加新用户")
     }
+
 
     return (
         <div className="animate-zoom-in">
-            <UserAddModal/>
+            {operationType === "add"
+                ? <UserAddModal onSuccess={() => queryClient.invalidateQueries({queryKey: ["users"]})}/>
+                : <UserAddModal userId={selectedUserID}
+                                onSuccess={() => queryClient.invalidateQueries({queryKey: ["users"]})}/>
+            }
             <div className="min-h-screen bg-light-200">
                 <Header title="用户管理" description="管理平台所有用户账号"/>
                 <main className="wrapper py-8">
-                    {/* 搜索和筛选区域 */}
                     <div className="flex flex-col md:flex-row gap-4 mb-8">
-                        {/* 搜索框 */}
                         <button onClick={handleAddUser}
                                 className="bg-gray-100 text-gray-500 px-4 py-2 rounded-lg hover:bg-gray-200 transition">
                             添加新用户
                         </button>
                         <SearchBar searchTerm={searchTerm} setSearchTerm={setSearchTerm}/>
-                        {/* 状态筛选 */}
-                        <UserFilter filterStatus={filterStatus} setFilterStatus={setFilterStatus}/>
                     </div>
 
-                    {/* 用户列表 */}
-                    <UserList filteredUsers={filteredUsers} setFilterStatus={setFilterStatus}
-                              getStatusStyle={getStatusStyle} user={filteredUsers}/>
+                    {query.isLoading ? (
+                        <UserListSkeleton/>
+                    ) : (
+                        <UserList filteredUsers={displayUsers}/>
+                    )}
 
-                    {/* 空状态 */}
-                    {filteredUsers.length === 0 && (
+                    {!query.isLoading && displayUsers.length === 0 && (
                         <div className="text-center py-16 animate-zoom-in">
                             <svg className="w-16 h-16 mx-auto text-gray-300 mb-4" fill="none" viewBox="0 0 24 24"
                                  stroke="currentColor">
@@ -71,12 +104,15 @@ function allusers() {
                         </div>
                     )}
 
-                    {/* 分页 */}
-                    <UserMultiPage/>
+                    <UserMultiPage
+                        page={page}
+                        setPage={setPage}
+                        totalPages={totalPages}
+                    />
                 </main>
             </div>
         </div>
     )
 }
 
-export default allusers
+export default AllUsers

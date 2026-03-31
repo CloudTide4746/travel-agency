@@ -1,11 +1,14 @@
 import React from "react";
-import {Header, LoginModal, StatsCard, TripsCard} from "@/components";
 import {allTrips, type TripData} from "~/constants";
-import '@/app/animations.css'
+import '~/animations.css'
 import {useUIStore} from "~/store/UIstore";
-import BoardHeader from "@/components/dashboard/boardHeader";
-import BoardCards from "@/components/dashboard/BoardCards";
-import type {DashboardStats} from "@/app";
+import LoginModal from "~/routes/DashBoard/LoginModal";
+import TripsCard from "~/routes/DashBoard/TripsCard";
+import BoardHeader from "~/routes/DashBoard/boardHeader";
+import BoardCards from "~/routes/DashBoard/BoardCards";
+import type {DashboardStats} from "~/index";
+import {useQuery} from "@tanstack/react-query";
+import {TripServices} from "~/lib/appwrite/services/TripServices";
 
 
 function dashboard() {
@@ -32,38 +35,17 @@ function dashboard() {
     }
     const setIsLoginOpen = useUIStore((state) => state.setIsLoginOpen)
     const IsLoginOpen = useUIStore((state) => state.isLoginOpen)
-    return (<div className={"dashboard animate-zoom-in"}>
 
+
+    return (<div className={"dashboard animate-zoom-in"}>
             <LoginModal/>
             <main className="dashboard wrapper">
 
                 <BoardHeader user={user} setIsLoginOpen={setIsLoginOpen} IsLoginOpen={IsLoginOpen}/>
                 <BoardCards dashboardStats={dashboardStats}/>
                 <section className={"container"}>
-                    <h1 className={"text-xl font-semibold "}>
-                        <div className={'trip-grid '}>
-                            {
-                                allTrips.slice(0, 3).map((trip: TripData) =>
-                                    (
-                                        <TripsCard
-                                            key={trip.id}
-                                            id={trip.id}
-                                            name={trip.destination}
-                                            location={trip.country}
-                                            imageUrls={[trip.image]}
-                                            tags={[trip.travelStyle, trip.interest]}
-                                            price={trip.budget}
-                                        ></TripsCard>
-                                    ))
-                            }
-
-                        </div>
-
-                    </h1>
-
+                    <h1 className={"text-xl font-semibold text-dark-100"}>推荐行程</h1>
                 </section>
-
-
             </main>
         </div>
     );

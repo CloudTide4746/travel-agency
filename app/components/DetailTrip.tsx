@@ -1,8 +1,8 @@
 import React from 'react'
 
-const GeneratedPage = () => {
+const DetailTrip = () => {
     return (
-        <div>GeneratedPage</div>
+        <div></div>
     )
 }
-export default GeneratedPage
+export default DetailTrip
