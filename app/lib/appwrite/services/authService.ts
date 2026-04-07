@@ -6,7 +6,6 @@ export async function submitUser(
     {userId, email, password, name}: User
 ) {
     try {
-
         // 等待创建结果
         const session = await account.create(userId, email, password, name);
         console.log("创建成功:", session);
@@ -24,3 +23,6 @@ export function createUser(user: User) {
         console.log(err)
     })
 }
+
+
+

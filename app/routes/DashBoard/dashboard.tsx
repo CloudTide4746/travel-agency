@@ -1,8 +1,6 @@
 import React from "react";
 import {allTrips, type TripData} from "~/constants";
 import '~/animations.css'
-import {useUIStore} from "~/store/UIstore";
-import LoginModal from "~/routes/DashBoard/LoginModal";
 import TripsCard from "~/routes/DashBoard/TripsCard";
 import BoardHeader from "~/routes/DashBoard/boardHeader";
 import BoardCards from "~/routes/DashBoard/BoardCards";
@@ -33,15 +31,12 @@ function dashboard() {
             total: 3541
         }
     }
-    const setIsLoginOpen = useUIStore((state) => state.setIsLoginOpen)
-    const IsLoginOpen = useUIStore((state) => state.isLoginOpen)
 
 
     return (<div className={"dashboard animate-zoom-in"}>
-            <LoginModal/>
             <main className="dashboard wrapper">
 
-                <BoardHeader user={user} setIsLoginOpen={setIsLoginOpen} IsLoginOpen={IsLoginOpen}/>
+                <BoardHeader user={user}/>
                 <BoardCards dashboardStats={dashboardStats}/>
                 <section className={"container"}>
                     <h1 className={"text-xl font-semibold text-dark-100"}>推荐行程</h1>
