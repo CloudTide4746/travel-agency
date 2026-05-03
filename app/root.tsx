@@ -6,10 +6,13 @@ import {
     Scripts,
     ScrollRestoration,
 } from "react-router";
+import {useEffect, useMemo} from "react";
 
 import type {Route} from "./+types/root";
 import "./app.css";
-import {QueryClient, QueryClientProvider, useQueryClient} from "@tanstack/react-query";
+import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
+import {Toaster} from "sonner";
+import {syncUserSession} from "~/lib/appwrite/services/auth";
 
 export const links: Route.LinksFunction = () => [
     {rel: "preconnect", href: "https://fonts.googleapis.com"},
@@ -35,6 +38,7 @@ export function Layout({children}: { children: React.ReactNode }) {
         </head>
         <body>
         {children}
+        <Toaster position="top-center" richColors/>
         <ScrollRestoration/>
         <Scripts/>
         </body>
@@ -43,7 +47,12 @@ export function Layout({children}: { children: React.ReactNode }) {
 }
 
 export default function App() {
-    const client = new QueryClient();
+    const client = useMemo(() => new QueryClient(), []);
+
+    useEffect(() => {
+        syncUserSession();
+    }, []);
+
     return <QueryClientProvider client={client}>
 
         <Outlet/>

@@ -3,6 +3,8 @@ import type {User} from "~/index";
 import {useUIStore} from "~/store/UIstore";
 import {database} from "~/lib/appwrite/client";
 import {UserServices} from "~/lib/appwrite/services/UserServices";
+import {toast} from "sonner";
+import {UserInform} from "~/store/UserInformStore";
 
 function UserInformation({user}: { user: User }) {
     return (
@@ -27,7 +29,10 @@ function EditButton({user, userId}: { userId: string, user: User }) {
     const setSelectedUserID = useUIStore(state => state.setSelectedUserID)
 
     function handleEditClick() {
-        console.log(user)
+        if (UserInform.userRole !== "admin") {
+            toast.error("只有管理员才能编辑用户")
+            return
+        }
         setSelectedUserID(userId)
         setSelectedUser(user)
         setIsUserAddOpen(true)
@@ -47,17 +52,16 @@ function EditButton({user, userId}: { userId: string, user: User }) {
     )
 }
 
-function DeleteButton({userId}: { userId: string }) {
-    async function handleDeleteClick() {
-        const handleUser = new UserServices(database)
-        await handleUser.deleteUser(userId)
-        console.log("删除用户", userId)
-
-    }
-
+function DeleteButton({userId, onDelete}: { userId: string, onDelete: (userId: string) => void }) {
     return (
         <button className="p-2 hover:bg-red-50 rounded-lg transition-colors"
-                onClick={() => handleDeleteClick()}
+                onClick={() => {
+                    if (UserInform.userRole !== "admin") {
+                        toast.error("只有管理员才能删除用户")
+                        return
+                    }
+                    onDelete(userId)
+                }}
         >
             <svg className="w-5 h-5 text-red-500" fill="none" viewBox="0 0 24 24"
                  stroke="currentColor">
@@ -107,8 +111,9 @@ export function UserListSkeleton({count = 5}: { count?: number }) {
     )
 }
 
-const UserList = ({filteredUsers}: {
+const UserList = ({filteredUsers, onDelete}: {
     filteredUsers: User[],
+    onDelete: (userId: string) => void
 }) => {
     return (
         <div className="grid gap-4">
@@ -139,7 +144,7 @@ const UserList = ({filteredUsers}: {
                     {/* 操作按钮 */}
                     <div className="flex gap-2">
                         <EditButton userId={user.$id} user={user}/>
-                        <DeleteButton userId={user.$id}/>
+                        <DeleteButton userId={user.$id} onDelete={onDelete}/>
                     </div>
                 </div>
             ))}

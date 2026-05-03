@@ -1,77 +1,111 @@
 import React from 'react'
 import {Link} from "react-router";
-import {cn} from "~/lib/utils";
 import {useUIStore} from "~/store/UIstore";
 
-
-interface TripsProps {
-    id: string
-    name: string
-    location: string,
-    imageUrls: string[]
-    tags: string[],
-    price: string,
+interface Trip {
+    $id: string;
+    name: string;
+    description?: string;
+    estimatedPrice: string;
+    duration?: number;
+    travelStyle?: string;
+    interests?: string;
+    groupType?: string;
+    country: string;
+    imageUrls: string[];
+    locationCity: string;
+    rating?: number;
+    status?: string;
 }
 
-const TripsCard = ({id, name, location, imageUrls, tags, price}: TripsProps) => {
-    // 使用第一张图片，如果没有图片则使用占位图
-    const imageUrl = imageUrls?.[0] || "/assets/images/card-img-1.png"
-    const setCurrentTripID = useUIStore((state) => state.setCurrentTripID);
-    return (
-        <Link to={`/trips/${id}`}
-              className="trip-card block hover:scale-105 transition-all duration-300 shadow-200 transition"
-              onClick={() => setCurrentTripID(id)}
-        >
-            <div className="relative">
-                <img
-                    src={imageUrl}
-                    alt={name}
-                    className="w-full h-[160px] rounded-t-xl object-cover aspect-video"
-                />
-                {/* 价格标签 */}
-                <span className="price-pill absolute top-2.5 right-4">
-                    {price}
-                </span>
+interface TripsCardProps {
+    trips: Trip[]
+}
+
+const
+    TripsCard = ({trips}: TripsCardProps) => {
+        const setCurrentTripID = useUIStore((state) => state.setCurrentTripID);
+
+        if (!trips || trips.length === 0) {
+            return (
+                <div className="text-center py-12 text-gray-100">
+                    <p>暂无行程数据</p>
+                </div>
+            );
+        }
+
+        return (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                {trips.map((trip) => {
+                    const imageUrl = trip.imageUrls?.[0] || "/assets/images/card-img-1.png";
+                    const tags = trip.travelStyle ? [trip.travelStyle] : [];
+
+                    return (
+                        <Link
+                            key={trip.$id}
+                            to={`/trips/${trip.$id}`}
+                            className="trip-card block bg-white rounded-2xl overflow-hidden shadow-200 hover:shadow-400 hover:scale-105 transition-all duration-300"
+                            onClick={() => setCurrentTripID(trip.$id)}
+                        >
+                            <div className="relative">
+                                <img
+                                    src={imageUrl}
+                                    alt={trip.name}
+                                    className="w-full h-40 object-cover"
+                                />
+                                {trip.estimatedPrice && (
+                                    <span
+                                        className="price-pill absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-semibold text-dark-100 shadow-sm">
+                                    ${trip.estimatedPrice}
+                                </span>
+                                )}
+                            </div>
+
+                            <article className="flex flex-col gap-3 p-4">
+                                <h2 className="text-sm md:text-base font-semibold text-dark-100 line-clamp-2 min-h-10">
+                                    {trip.name}
+                                </h2>
+
+                                <figure className="flex items-center gap-2">
+                                    <img
+                                        src="/assets/icons/location-mark.svg"
+                                        alt="location"
+                                        className="size-4 text-gray-100"
+                                    />
+                                    <figcaption className="text-xs md:text-sm text-gray-100 truncate">
+                                        {trip.locationCity || trip.country}
+                                    </figcaption>
+                                </figure>
+
+                                {trip.duration && (
+                                    <div className="flex items-center gap-2 text-xs text-gray-100">
+                                        <img
+                                            src="/assets/icons/calendar.svg"
+                                            alt="duration"
+                                            className="size-4"
+                                        />
+                                        <span>{trip.duration} days</span>
+                                    </div>
+                                )}
+
+                                {tags.length > 0 && (
+                                    <div className="flex flex-wrap gap-2">
+                                        {tags.slice(0, 2).map((tag, index) => (
+                                            <span
+                                                key={index}
+                                                className="text-xs px-2 py-1 bg-primary-50 text-primary-500 rounded-full"
+                                            >
+                                            {tag}
+                                        </span>
+                                        ))}
+                                    </div>
+                                )}
+                            </article>
+                        </Link>
+                    );
+                })}
             </div>
+        );
+    };
 
-            <article className="flex flex-col gap-3 mt-4 pl-[18px] pr-3.5 pb-4">
-                {/* 标题 */}
-                <h2 className="text-sm md:text-lg font-semibold text-dark-100 line-clamp-2">
-                    {name}
-                </h2>
-
-                {/* 位置信息 */}
-                <figure className="flex items-center gap-2">
-                    <img
-                        src="/assets/icons/location-mark.svg"
-                        alt="location"
-                        className="size-4"
-                    />
-                    <figcaption className="text-xs md:text-sm font-normal text-gray-100">
-                        {location}
-                    </figcaption>
-                </figure>
-
-                {/* 标签 */}
-                {tags && tags.length > 0 && (
-                    <div className="flex flex-wrap gap-2 mt-1">
-                        {tags.slice(0, 3).map((tag, index) => (
-                            <span
-                                key={index}
-                                className="text-xs px-2 py-1 bg-primary-50 text-primary-500 rounded-full"
-                            >
-                                {tag}
-                            </span>
-                        ))}
-                        {tags.length > 3 && (
-                            <span className="text-xs px-2 py-1 text-gray-100">
-                                +{tags.length - 3}
-                            </span>
-                        )}
-                    </div>
-                )}
-            </article>
-        </Link>
-    )
-}
-export default TripsCard
+export default TripsCard;

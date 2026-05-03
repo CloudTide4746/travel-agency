@@ -1,6 +1,7 @@
 import {type Databases, ID, type Models, Query} from "appwrite";
 import {ClientConfig} from "~/lib/appwrite/client";
 import type {User} from "@/app";
+import {toast} from "sonner";
 
 
 export interface AddUserRequest {
@@ -22,22 +23,29 @@ export class UserServices {
     constructor(private database: Databases) {
     }
 
-    async addUser(user: AddUserRequest): Promise<UserDocument> {
+    async addUser(user: {
+        name: string;
+        email: string;
+        role: "user" | "admin";
+        joinedAt: Date | string;
+        accountID?: string;
+    }): Promise<UserDocument> {
         try {
-            console.log(ClientConfig)
+
             const response = await this.database.createDocument<UserDocument>(
                 ClientConfig.dataBaseID || "",
                 "users",
                 ID.unique(),
                 {
                     ...user,
-                    accountID: ID.unique(),
+                    accountID: user.accountID || ID.unique(),
+
                 },
             )
-            console.log("添加用户成功:", response)
+            toast.success("用户添加成功")
             return response
-        } catch (error) {
-            console.error("添加用户失败:", error)
+        } catch (error: any) {
+            toast.error(error?.message || "添加用户失败")
             throw error
         }
     }
@@ -53,10 +61,10 @@ export class UserServices {
                     accountID: userId,
                 },
             )
-            console.log("编辑用户成功:", response)
+            toast.success("用户信息更新成功")
             return response
-        } catch (error) {
-            console.error("编辑用户失败:", error)
+        } catch (error: any) {
+            toast.error(error?.message || "编辑用户失败")
             throw error
         }
     }
@@ -68,14 +76,18 @@ export class UserServices {
                 "users",
                 id,
             )
-            console.log("删除用户成功:", id)
-        } catch (error) {
-            console.error("删除用户失败:", error)
+            toast.success("用户删除成功")
+        } catch (error: any) {
+            toast.error(error?.message || "删除用户失败")
             throw error
         }
     }
 
-    async getUsers(page: number = 1, pageSize: number = 25): Promise<{ users: User[], total: number, totalPages: number }> {
+    async getUsers(page: number = 1, pageSize: number = 25): Promise<{
+        users: User[],
+        total: number,
+        totalPages: number
+    }> {
         try {
             const response = await this.database.listDocuments<UserDocument>(
                 ClientConfig.dataBaseID || "",
@@ -100,8 +112,8 @@ export class UserServices {
                 total: response.total,
                 totalPages: Math.ceil(response.total / pageSize)
             }
-        } catch (error) {
-            console.error("获取用户失败:", error)
+        } catch (error: any) {
+            toast.error(error?.message || "获取用户列表失败")
             throw error
         }
     }
@@ -124,34 +136,9 @@ export class UserServices {
                 role: doc.role,
                 joinedAt: doc.joinedAt,
             }))
-        } catch (error) {
-            console.error("搜索用户失败:", error)
+        } catch (error: any) {
+            toast.error(error?.message || "搜索用户失败")
             throw error
         }
     }
-
-    //
-    // async getSearchedUsers(searchTerm: string): Promise<User[]> {
-    //     console.log(searchTerm)
-    //     try {
-    //         const response = await this.database.listDocuments<UserDocument>(
-    //             ClientConfig.dataBaseID || "",
-    //             "users",
-    //             [Query.search("name", searchTerm), Query.search("email", searchTerm), Query.limit(1000)],
-    //         )
-    //         return response.documents.map((doc) => ({
-    //             $id: doc.$id,
-    //             $createdAt: doc.$createdAt,
-    //             $updatedAt: doc.$updatedAt,
-    //             accountID: doc.accountID,
-    //             name: doc.name,
-    //             email: doc.email,
-    //             role: doc.role,
-    //             joinedAt: doc.joinedAt,
-    //         }))
-    //     } catch (error) {
-    //         console.error("搜索用户失败:", error)
-    //         throw error
-    //     }
-    // }
 }

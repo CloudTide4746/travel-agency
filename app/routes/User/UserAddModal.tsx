@@ -2,20 +2,23 @@ import React, {useEffect, useState} from 'react'
 import {useUIStore} from "~/store/UIstore";
 import {UserServices} from "~/lib/appwrite/services/UserServices";
 import {database} from "~/lib/appwrite/client";
+import {useMutation, useQueryClient} from "@tanstack/react-query";
 
 interface UserAddModalProps {
     onSuccess?: () => void | Promise<void>
     userId?: string | null
+    refetch: () => void
 }
 
 const UserAddModal = ({
                           onSuccess,
-                          userId,
+                          userId, refetch
                       }: UserAddModalProps) => {
 
 
     const isOpen = useUIStore(state => state.isUserAddOpen)
     const setIsUserAddOpen = useUIStore(state => state.setIsUserAddOpen)
+    const queryClient = useQueryClient()
 
     const [name, setName] = useState("")
     const [email, setEmail] = useState("")
@@ -32,11 +35,18 @@ const UserAddModal = ({
     const operationType = useUIStore(state => state.operationType)
 
 
+    const editMutation = useMutation({
+        mutationFn: ({userId, user}: { userId: string, user: User }) => dataFetch.editUser(userId, user),
+        onSuccess: () => {
+            queryClient.invalidateQueries({queryKey: ["users"], refetchType: 'all'})
+            refetch()
+        },
+    })
+
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault()
         setIsLoading(true)
         const submit = new UserServices(database)
-        console.log(database)
         try {
             if (operationType === "add") {
                 await submit.addUser({
@@ -59,10 +69,11 @@ const UserAddModal = ({
                 )
             }
 
+            refetch()
             await onSuccess?.()
             handleClose()
         } catch (error) {
-            console.error("添加用户失败:", error)
+            // error already handled by service with toast
         } finally {
             setIsLoading(false)
         }

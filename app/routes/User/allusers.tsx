@@ -9,6 +9,8 @@ import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
 import {database} from "~/lib/appwrite/client";
 import {UserServices} from "~/lib/appwrite/services/UserServices";
 import type {User} from "@/app";
+import {UserInform, useUserInformStore} from "~/store/UserInformStore";
+import {toast} from "sonner";
 
 function AllUsers() {
     const [searchTerm, setSearchTerm] = useState("")
@@ -19,23 +21,25 @@ function AllUsers() {
     const selectedUserID = useUIStore(state => state.selectedUserID)
     const operationType = useUIStore(state => state.operationType)
     const setOperationType = useUIStore(state => state.setOperationType)
+    const userRole = useUserInformStore((state) => state.userRole)
     const queryClient = useQueryClient()
     const dataFetch = new UserServices(database)
 
-    const query = useQuery({
+    const {data, isLoading, error, refetch} = useQuery({
         queryKey: ["users", page, debouncedSearch],
         queryFn: () => debouncedSearch
             ? dataFetch.getSearchedUsers(debouncedSearch)
             : dataFetch.getUsers(page, 25),
+        staleTime: 0,
     })
 
     // 从查询结果中提取数据
     const displayUsers = debouncedSearch
-        ? (query.data as User[] || [])
-        : (query.data as { users: User[], total: number, totalPages: number } | undefined)?.users || []
+        ? (data as User[] || [])
+        : (data as { users: User[], total: number, totalPages: number } | undefined)?.users || []
     const totalPages = debouncedSearch
         ? 1
-        : (query.data as { users: User[], total: number, totalPages: number } | undefined)?.totalPages || 1
+        : (data as { users: User[], total: number, totalPages: number } | undefined)?.totalPages || 1
 
     useEffect(() => {
         const timer = setTimeout(() => {
@@ -51,18 +55,18 @@ function AllUsers() {
     const deleteMutation = useMutation({
         mutationFn: (userId: string) => dataFetch.deleteUser(userId),
         onSuccess: () => {
-            queryClient.invalidateQueries({queryKey: ["users", page, debouncedSearch]})
+            toast.success("删除成功")
+            queryClient.invalidateQueries({queryKey: ["users"], refetchType: 'all'})
+            refetch()
         },
     })
 
-    const editMutation = useMutation({
-        mutationFn: ({userId, user}: { userId: string, user: User }) => dataFetch.editUser(userId, user),
-        onSuccess: () => {
-            queryClient.invalidateQueries({queryKey: ["users", page, debouncedSearch]})
-        },
-    })
 
     const handleAddUser = () => {
+        if (UserInform.userRole !== "admin") {
+            toast.error("只有管理员才能添加用户")
+            return
+        }
         setOperationType("add")
         setIsUserAddOpen(true)
     }
@@ -71,8 +75,9 @@ function AllUsers() {
     return (
         <div className="animate-zoom-in">
             {operationType === "add"
-                ? <UserAddModal onSuccess={() => queryClient.invalidateQueries({queryKey: ["users"]})}/>
-                : <UserAddModal userId={selectedUserID}
+                ?
+                <UserAddModal onSuccess={() => queryClient.invalidateQueries({queryKey: ["users"]})} refetch={refetch}/>
+                : <UserAddModal userId={selectedUserID} refetch={refetch}
                                 onSuccess={() => queryClient.invalidateQueries({queryKey: ["users"]})}/>
             }
             <div className="min-h-screen bg-light-200">
@@ -86,13 +91,13 @@ function AllUsers() {
                         <SearchBar searchTerm={searchTerm} setSearchTerm={setSearchTerm}/>
                     </div>
 
-                    {query.isLoading ? (
+                    {isLoading ? (
                         <UserListSkeleton/>
                     ) : (
-                        <UserList filteredUsers={displayUsers}/>
+                        <UserList filteredUsers={displayUsers} onDelete={(id) => deleteMutation.mutate(id)}/>
                     )}
 
-                    {!query.isLoading && displayUsers.length === 0 && (
+                    {!isLoading && displayUsers.length === 0 && (
                         <div className="text-center py-16 animate-zoom-in">
                             <svg className="w-16 h-16 mx-auto text-gray-300 mb-4" fill="none" viewBox="0 0 24 24"
                                  stroke="currentColor">

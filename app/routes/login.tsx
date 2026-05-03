@@ -1,5 +1,6 @@
 import React, {useState} from 'react'
-import {Link} from "react-router";
+import {Link, useNavigate} from "react-router";
+import {loginWithEmail, registerWithEmail, loginWithGoogle} from "~/lib/appwrite/services/auth";
 
 export default function LoginPage() {
     const [isLogin, setIsLogin] = useState(true)
@@ -7,12 +8,35 @@ export default function LoginPage() {
     const [password, setPassword] = useState("")
     const [name, setName] = useState("")
     const [loading, setLoading] = useState(false)
+    const [error, setError] = useState("")
+    const navigate = useNavigate()
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault()
         setLoading(true)
-        // TODO: integrate with auth service
-        setTimeout(() => setLoading(false), 1500)
+        setError("")
+        try {
+            if (isLogin) {
+                await loginWithEmail(email, password)
+                navigate("/")
+            } else {
+                await registerWithEmail(email, password, name)
+                navigate("/")
+            }
+        } catch (err: any) {
+            setError(err?.message || "操作失败，请重试")
+        } finally {
+            setLoading(false)
+        }
+    }
+
+    const handleGoogleLogin = async () => {
+        setError("")
+        try {
+            await loginWithGoogle()
+        } catch (err: any) {
+            setError(err?.message || "Google 登录失败，请重试")
+        }
     }
 
 
@@ -33,6 +57,14 @@ export default function LoginPage() {
                         </div>
                         <span className="text-2xl font-bold text-white">Wanderly</span>
                     </Link>
+                </div>
+
+
+                {/* Login/Registration Form */}
+                <div className="relative z-10 space-y-6">
+                    <h2 className="text-2xl font-bold text-white">
+                        {isLogin ? "登录" : "注册"}
+                    </h2>
                 </div>
 
                 {/* Hero content */}
@@ -93,6 +125,12 @@ export default function LoginPage() {
 
                         {/* Form */}
                         <form onSubmit={handleSubmit} className="space-y-5">
+                            {error && (
+                                <div
+                                    className="p-3 bg-red-50 border border-red-100 rounded-xl text-red-500 text-sm text-center">
+                                    {error}
+                                </div>
+                            )}
                             {!isLogin && (
                                 <div className="space-y-1.5">
                                     <label className="text-sm font-medium text-gray-700">姓名</label>
@@ -167,6 +205,7 @@ export default function LoginPage() {
                         {/* Social login */}
                         <button
                             type="button"
+                            onClick={handleGoogleLogin}
                             className="mt-6 w-full py-3.5 border border-light-400 rounded-xl flex items-center justify-center gap-3 hover:bg-gray-50 transition-colors"
                         >
                             <img src="/assets/icons/google.svg" alt="google" className="w-5 h-5"/>

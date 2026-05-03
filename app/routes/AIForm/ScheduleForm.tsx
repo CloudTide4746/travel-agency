@@ -9,7 +9,7 @@ interface ScheduleFormData {
     budget: string
 }
 
-interface ScheduleFormProps {
+export interface ScheduleFormProps {
     handleSubmit: (e: React.FormEvent<HTMLFormElement>) => void
     formData: ScheduleFormData
     isGenerating: boolean
@@ -24,18 +24,18 @@ interface ScheduleFormProps {
 }
 
 const ScheduleForm = ({
-    handleSubmit,
-    formData,
-    isGenerating,
-    setFormData,
-    handleInterestToggle,
-    interests,
-    countries,
-    durations,
-    groupTypes,
-    travelStyles,
-    budgets,
-}: ScheduleFormProps) => {
+                          handleSubmit,
+                          formData,
+                          isGenerating,
+                          setFormData,
+                          handleInterestToggle,
+                          interests,
+                          countries,
+                          durations,
+                          groupTypes,
+                          travelStyles,
+                          budgets,
+                      }: ScheduleFormProps) => {
     return (
 
         <form onSubmit={handleSubmit} className="space-y-6">

@@ -7,5 +7,7 @@ export default [
         route("allusers", "./routes/User/allusers.tsx"),
         route("AItrips", "./routes/AIForm/AItrips.tsx"),
         route("trips/:id", "./routes/DetailTrip.tsx"),
+        route("payment", "./routes/Payment/PaymentLayout.tsx"),
+        route("order/:id", "./routes/Payment/OrderLayout.tsx"),
     ]),
 ] satisfies RouteConfig;

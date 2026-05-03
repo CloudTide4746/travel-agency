@@ -1,6 +1,6 @@
-import {decl} from "postcss";
-
-declare interface UserData extends BaseUser {
+declare interface UserData {
+    name: string;
+    email: string;
     itineraryCreated: number | string;
     status: "user" | "admin";
 }
@@ -31,25 +31,10 @@ declare interface PillProps {
     textColor?: string;
 }
 
-declare interface Activity {
-    time: string;
-    description: string;
-}
-
-declare interface DayPlan {
-    day: number;
-    location: string;
-    activities: Activity[];
-}
-
-declare interface Location {
-    city: string;
-    coordinates: [number, number];
-    openStreetMap: string;
-}
-
 declare interface Trip {
-    id: string;
+    $id: string;
+    $createdAt?: string;
+    $updatedAt?: string;
     name: string;
     description: string;
     estimatedPrice: string;
@@ -60,18 +45,31 @@ declare interface Trip {
     groupType: string;
     country: string;
     imageUrls: string[];
-    itinerary: DayPlan[];
     bestTimeToVisit: string[];
     weatherInfo: string[];
-    location: Location;
-    payment_link: string;
+    locationCity: string;
+    locationCoordinates: string;
+    locationOpenStreetMap?: string;
+    payment_link?: string;
+    itineraryJson?: string;
+    rating?: number;
+    reviewCount?: number;
+    bookmarks?: number;
+    includedServices?: string[];
+    excludedServices?: string[];
+    travelTips?: string[];
+    creatorName?: string;
+    creatorAvatar?: string;
+    tripCreatedAt?: string;
+    tripUpdatedAt?: string;
+    status?: string;
 }
 
 declare interface TripCardProps {
-    id: string;
+    $id: string;
     name: string;
-    location: string;
-    imageUrl: string;
+    locationCity: string;
+    imageUrls: string[];
     tags: string[];
     price: string;
 }
@@ -153,10 +151,16 @@ declare interface InfoPillProps {
 }
 
 declare interface TripFormData {
+    name: string;
+    description: string;
     country: string;
     travelStyle: string;
-    interest: string;
+    interests: string;
     budget: string;
     duration: number;
     groupType: string;
+    locationCity: string;
+    locationCoordinates: string;
+    imageUrls: string[];
+    estimatedPrice: string;
 }
