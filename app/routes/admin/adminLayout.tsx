@@ -3,12 +3,10 @@ import "../../app.css";
 import {Outlet} from "react-router";
 import NavItems from "~/components/NavItems";
 import MobileSidebar from "~/components/MobileSidebar";
-import {useQuery, useMutation, useQueryClient, QueryClient, QueryClientProvider} from "@tanstack/react-query";
 
 
 function AdminLayout() {
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-    const queryClient = useQueryClient();
 
     return (
         <div className="admin-layout flex min-h-screen bg-light-200">

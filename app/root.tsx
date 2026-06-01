@@ -5,14 +5,16 @@ import {
     Outlet,
     Scripts,
     ScrollRestoration,
+    Navigate,
+    useLocation,
 } from "react-router";
-import {useEffect, useMemo} from "react";
+import {useMemo} from "react";
 
 import type {Route} from "./+types/root";
 import "./app.css";
 import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
 import {Toaster} from "sonner";
-import {syncUserSession} from "~/lib/appwrite/services/auth";
+import {useAuthStore} from "~/store/AuthStore";
 
 export const links: Route.LinksFunction = () => [
     {rel: "preconnect", href: "https://fonts.googleapis.com"},
@@ -46,18 +48,31 @@ export function Layout({children}: { children: React.ReactNode }) {
     );
 }
 
+function AuthGate({children}: { children: React.ReactNode }) {
+    const location = useLocation();
+    const authStatus = useAuthStore((s) => s.status);
+
+    if (authStatus === "loggedIn" && location.pathname === "/login") {
+        return <Navigate to="/" replace/>;
+    }
+
+    if (authStatus === "loggedOut" && location.pathname !== "/login") {
+        return <Navigate to="/login" replace/>;
+    }
+
+    return <>{children}</>;
+}
+
 export default function App() {
     const client = useMemo(() => new QueryClient(), []);
 
-    useEffect(() => {
-        syncUserSession();
-    }, []);
-
-    return <QueryClientProvider client={client}>
-
-        <Outlet/>
-    </QueryClientProvider>;
-
+    return (
+        <QueryClientProvider client={client}>
+            <AuthGate>
+                <Outlet/>
+            </AuthGate>
+        </QueryClientProvider>
+    );
 }
 
 export function ErrorBoundary({error}: Route.ErrorBoundaryProps) {

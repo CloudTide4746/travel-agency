@@ -1,15 +1,10 @@
-import React, {useEffect, useState} from "react";
+import React, {useState} from "react";
 import {Header} from "~/components";
 import ScheduleForm from "~/routes/AIForm/ScheduleForm";
-import {UnsplashUtils} from "~/lib/unsplash/unsplash_utils";
-import {useUIStore} from "~/store/UIstore";
 import {createZustandSelector} from "~/lib/utils";
 import DetailTrip from "~/components/DetailTrip";
 import {TripGenerator} from "~/lib/ai/TripGenerator";
-import {toast} from "sonner";
-import {modelGenerate} from "~/lib/ai/modelGenerate";
 import {useMutation} from "@tanstack/react-query";
-import {UserInform} from "~/store/UserInformStore";
 
 const information_constants = {
     countries: [
@@ -101,10 +96,6 @@ function AItrips() {
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        if (UserInform.userRole !== "admin") {
-            toast.error("只有管理员才能生成行程")
-            return
-        }
         setIsGenerating(true);
 
         try {

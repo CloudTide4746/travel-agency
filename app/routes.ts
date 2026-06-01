@@ -4,7 +4,7 @@ export default [
     route("login", "./routes/login.tsx"),
     layout("./routes/admin/adminLayout.tsx", [
         route("/", "./routes/DashBoard/dashboard.tsx"),
-        route("allusers", "./routes/User/allusers.tsx"),
+        route("customers", "./routes/Customer/customers.tsx"),
         route("AItrips", "./routes/AIForm/AItrips.tsx"),
         route("trips/:id", "./routes/DetailTrip.tsx"),
         route("payment", "./routes/Payment/PaymentLayout.tsx"),

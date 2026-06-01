@@ -97,6 +97,8 @@ declare interface User {
     joinedAt: string
 }
 
+declare type UserStatus = "loggedIn" | "loggedOut"
+
 declare interface DashboardStats {
     totalUsers: number,
     usersJoined: {
@@ -163,4 +165,17 @@ declare interface TripFormData {
     locationCoordinates: string;
     imageUrls: string[];
     estimatedPrice: string;
+}
+
+declare interface Customer {
+    $id: string;
+    $createdAt?: string;
+    $updatedAt?: string;
+    name: string;
+    email: string;
+    phone: string;
+    country: string;
+    status: "active" | "inactive";
+    totalBookings: number;
+    totalSpent: number;
 }

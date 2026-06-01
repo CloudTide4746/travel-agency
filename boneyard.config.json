@@ -1,9 +1,0 @@
-{
-  "out": "./app/bones",
-  "breakpoints": [375, 768, 1280],
-  "wait": 1000,
-  "color": "#eaecf0",
-  "shimmerColor": "#f9fbfc",
-  "animate": "shimmer",
-  "speed": "1.6s"
-}

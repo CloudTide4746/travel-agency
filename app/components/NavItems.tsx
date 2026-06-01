@@ -1,22 +1,12 @@
 import React from "react";
-import {Link, NavLink, useNavigate} from "react-router";
+import {Link, NavLink} from "react-router";
 import {sidebarItems} from "~/constants";
 import {cn} from "~/lib/utils";
-import {logOutUser} from "~/lib/appwrite/services/auth";
-import {useUserInformStore} from "~/store/UserInformStore";
+import {useAuthStore} from "~/store/AuthStore";
+import {accountLogout} from "~/lib/appwrite/services/AuthServices";
 
 const NavItems = () => {
-    const userName = useUserInformStore((state) => state.userName);
-    const userEmail = useUserInformStore((state) => state.userEmail);
-    const user = {
-        name: userName || "CloudTide",
-        email: userEmail || "cloudtide1@gmail.com",
-    };
-    const navigate = useNavigate();
-    const handleLogout = async () => {
-        await logOutUser();
-        navigate("/login");
-    }
+    const setStatus = useAuthStore((s) => s.setStatus);
     return (
         <section className="nav-items">
             <Link to="/" className="link-logo">
@@ -58,36 +48,19 @@ const NavItems = () => {
                         );
                     })}
                 </nav>
-                <footer className="nav-footer">
-                    <div className="w-10 h-10 rounded-full bg-light-200 flex items-center justify-center">
-                        <span className="text-sm font-semibold text-gray-600">{user.name.charAt(0).toUpperCase()}</span>
-                    </div>
-                    <article className="w-full">
-                        <div className="flex items-center justify-between w-full">
-                            {/* 文字区域：使用 flex-1 确保它占据左侧所有空间 */}
-                            <div className="flex-1 min-w-0">
-                                <h2 className="text-sm font-semibold truncate">
-                                    {user?.name || "CloudTide"}
-                                </h2>
-                                <p className="text-xs text-gray-500 truncate">
-                                    {user?.email || "cloudtide1@gmail.com"}
-                                </p>
-                            </div>
 
-                            {/* 按钮区域：固定大小，不被压缩 */}
-                            <button
-                                className=" cursor-pointer size-[32px] rounded-md hover:bg-blue-100 hover:shadow transition flex items-center justify-center"
-                                onClick={handleLogout}
-                            >
-                                <img
-                                    src="/assets/icons/logout.svg"
-                                    className="size-[24px]"
-                                    alt="logout"
-                                />
-                            </button>
-                        </div>
-                    </article>
-                </footer>
+                <div>
+                    <button
+                        className={cn("flex items-center justify-center p-2 rounded-2xl", {
+                            "bg-red-300": true,
+                        })}
+                        onClick={async () => {
+                            await accountLogout()
+                            setStatus("loggedOut")
+                        }}
+                    >Logout
+                    </button>
+                </div>
             </div>
         </section>
     );
